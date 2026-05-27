@@ -28,12 +28,12 @@ def introducao():
     falar("Na província de Hospitalis, Hot Dog recebeu uma missão.")
     falar("Para derrotar Glózium, ele precisaria reunir artefatos sagrados.")
 
-def batalha(vida_heroi):
-    vida_monstro = 4
+def batalha(vida_heroi, nome_monstro, vida_monstro):
+    venceu = False
 
     while vida_monstro > 0 and vida_heroi > 0:
         print("Sua vida:", vida_heroi)
-        print("Vida do monstro:", vida_monstro)
+        print("Vida de", nome_monstro + ":", vida_monstro)
 
         escolha = input("1- Atacar  2- Fugir: ")
 
@@ -46,21 +46,22 @@ def batalha(vida_heroi):
             dano_monstro = random.randint(1, 2)
             vida_heroi -= dano_monstro
 
-            print("O monstro causou", dano_monstro, "de dano")
+            print(nome_monstro, "causou", dano_monstro, "de dano")
 
         elif escolha == "2":
             print("Você fugiu")
-            return vida_heroi
+            return vida_heroi, False
 
         else:
             print("Escolha inválida")
 
     if vida_monstro <= 0:
         print("Você venceu a batalha")
+        venceu = True
     else:
         print("Você perdeu a batalha")
 
-    return vida_heroi
+    return vida_heroi, venceu
 
 def fase_floresta(vida_heroi):
     falar("Hot Dog chega à Floresta do Atendimentus.")
@@ -70,14 +71,62 @@ def fase_floresta(vida_heroi):
     falar("Uma criatura aparece entre as árvores.")
     falar("Anti-autorizatus: você não deveria ter vindo aqui.")
 
-    vida_heroi = batalha(vida_heroi)
+    vida_heroi, venceu = batalha(vida_heroi, "Anti-autorizatus", 4)
 
-    if vida_heroi >0:
+    if venceu:
         falar("Após a batalha, Hot Dog encontra o Guia de Atendimento.")
         inventario.append("Guia de Atendimento")
         falar("Guia de Atendimento foi adicionado ao inventario.")
 
     return vida_heroi
+
+def fase_cavernas(vida_heroi):
+    falar("Hot Dog chega às Cavernas de Faturamentus.")
+    falar("A caverna é escura e possui três portas antigas.")
+    falar("Uma inscrição aparece na parede.")
+
+    print("Enigma:")
+    print("Do enfermo vem o início, do registro o meio, do pagamento o fim.")
+    print("Qual é esse ciclo?")
+    print("A - O Ciclum Receitatus Hospitalis")
+    print("B - O Rito dos Curandeiros Eternos")
+    print("C - A Roda da Vida e da Cura")
+
+    resposta = input("Escolha A, B ou C: ")
+
+    vida_chefe = 6
+
+    if resposta == "A" or resposta == "a":
+        falar("A porta correta se abre.")
+
+    elif resposta == "B" or resposta == "b":
+        falar("Você caiu em uma armadilha e perdeu 2 de vida.")
+        vida_heroi = vida_heroi - 2
+
+    elif resposta == "C" or resposta == "c":
+        falar("A porta se abre, mas uma energia fortalece o próximo inimigo.")
+        vida_chefe = vida_chefe + 4
+
+    else:
+        falar("Você ficou confuso e perdeu tempo dentro da caverna.")
+
+    falar("No fundo da caverna, surge Glózium Administratus.")
+    falar("Glózium Administratus: você chegou longe, mas sua jornada termina aqui.")
+
+    vida_heroi, venceu = batalha(vida_heroi, "Glózium Administratus", vida_chefe)
+
+    if venceu:
+
+        falar("Hot Dog venceu Glózium Administratus.")
+        falar("Você recebeu o artefato Faturamentus.")
+        inventario.append("Faturamentus")
+
+    return vida_heroi
+
+def game_over():
+    falar("Hot Dog caiu em batalha.")
+    falar("Glózium continua espalhando destruição pelo mundo.")
+    falar("Fim de jogo.")
 
 def menu():
     print("A Aventura de Hot Dog")
@@ -92,8 +141,19 @@ def menu():
 opcao = menu()
 
 if opcao == "1":
+
     introducao()
+
     vida_heroi = fase_floresta(vida_heroi)
+
+    if vida_heroi <= 0:
+        game_over()
+
+    else:
+        vida_heroi = fase_cavernas(vida_heroi)
+
+        if vida_heroi <= 0:
+            game_over()
 
 elif opcao == "2":
     mostrar_inventario()

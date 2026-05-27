@@ -50,6 +50,7 @@ def batalha(vida_heroi, nome_monstro, vida_monstro):
 
         elif escolha == "2":
             print("Você fugiu")
+            vida_heroi = 0
             return vida_heroi, False
 
         else:
@@ -58,6 +59,8 @@ def batalha(vida_heroi, nome_monstro, vida_monstro):
     if vida_monstro <= 0:
         print("Você venceu a batalha")
         venceu = True
+        vida_heroi = vida_heroi + 5
+        print("Você recuperou 5 de vida")
     else:
         print("Você perdeu a batalha")
 
@@ -123,6 +126,80 @@ def fase_cavernas(vida_heroi):
 
     return vida_heroi
 
+def fase_vila(vida_heroi):
+    falar("Hot Dog chega à Vila da Transmissão.")
+    falar("Os moradores parecem assustados e cansados.")
+    falar("Uma criatura gigantesca está enterrada sob a vila.")
+    falar("Os moradores entregam uma Bomba Mágica para Hot Dog.")
+
+    inventario.append("Bomba Mágica")
+
+    falar("O chão começa a tremer.")
+    falar("Worm da Transmissão surge das profundezas.")
+
+    vida_heroi, venceu = batalha(vida_heroi, "Worm da Transmissão", 12)
+
+    if venceu:
+        falar("O monstro foi derrotado.")
+        falar("Você recebeu o artefato Azah Transmissão.")
+
+        inventario.append("Azah Transmissão")
+
+    return vida_heroi
+
+def fase_torre(vida_heroi):
+    falar("Hot Dog chega à Torre de Contas a Receber.")
+    falar("A torre é alta, fria e cheia de energia sombria.")
+    falar("No topo da torre, uma estátua parecida com Sandubinha começa a se mover.")
+    falar("Sandubinha Reverse aparece diante de Hot Dog.")
+    falar("Sandubinha Reverse: você chegou longe, mas não passará daqui.")
+
+    vida_heroi, venceu = batalha(vida_heroi, "Sandubinha Reverse", 20)
+
+    if venceu:
+        falar("Sandubinha Reverse foi derrotado.")
+        falar("Você recebeu o Colar da Estátua Sagrada.")
+        
+        inventario.append("Colar da Estátua Sagrada")
+
+    return vida_heroi
+
+def forjar_espada():
+
+    print(inventario)
+
+    if "Guia de Atendimento" in inventario and "Faturamentus" in inventario and "Azah Transmissão" in inventario and "Colar da Estátua Sagrada" in inventario:
+        falar("Hot Dog retorna para Hospitalis com todos os artefatos.")
+        falar("Os ferreiros unem os itens e criam a Espada ZG.")
+        
+        inventario.append("Espada ZG")
+        
+        falar("Espada ZG foi adicionada ao inventario.")
+    else:
+        falar("Hot Dog ainda não possui todos os artefatos para criar a Espada ZG.")
+
+def batalha_final(vida_heroi):
+    falar("Hot Dog chega diante do trono de Glózium.")
+    falar("Glózium observa o herói em silêncio.")
+    falar("Glózium: então você conseguiu chegar até aqui.")
+    falar("Hot Dog segura sua espada e se prepara para a última batalha.")
+
+    if "Espada ZG" in inventario:
+        falar("A Espada ZG começa a brilhar.")
+        vida_heroi, venceu = batalha(vida_heroi, "Glózium", 30)
+    else:
+        falar("Hot Dog enfrenta Glózium sem a Espada ZG.")
+        vida_heroi, venceu = batalha(vida_heroi, "Glózium", 50)
+
+    if venceu:
+        falar("Glózium foi derrotado.")
+        falar("A escuridão começa a desaparecer do mundo.")
+        falar("Hot Dog venceu sua jornada.")
+    else:
+        falar("Glózium venceu a batalha final.")
+
+    return vida_heroi
+
 def game_over():
     falar("Hot Dog caiu em batalha.")
     falar("Glózium continua espalhando destruição pelo mundo.")
@@ -154,7 +231,23 @@ if opcao == "1":
 
         if vida_heroi <= 0:
             game_over()
+        
+        else:
+            vida_heroi = fase_vila(vida_heroi)
 
+            if vida_heroi <= 0:
+                game_over()
+
+            else:
+                vida_heroi = fase_torre(vida_heroi)
+
+                if vida_heroi <= 0:
+                    game_over()
+                else:
+                    forjar_espada()
+                    mostrar_inventario()
+                    vida_heroi = batalha_final(vida_heroi)
+    
 elif opcao == "2":
     mostrar_inventario()
 

@@ -1,7 +1,7 @@
 import random
 
-vida_heroi = 5
-vida_maxima_heroi = 5
+vida_heroi = 15
+vida_maxima_heroi = 15
 numeros_heroi = 1
 inventario = ["Espada Simples", "Salsichinha"]
 
@@ -38,12 +38,19 @@ def batalha(vida_heroi, nome_monstro, vida_monstro):
         escolha = input("1- Atacar  2- Fugir: ")
 
         if escolha == "1":
-            dano = random.randint(1, 3)
+            if nome_monstro == "Glózium" and "Espada ZG" in inventario:
+                dano = random.randint(8, 15)
+            else:
+                dano = random.randint(1, 3)
+            
             vida_monstro -= dano
 
             print("Você causou", dano, "de dano")
 
-            dano_monstro = random.randint(1, 2)
+            if nome_monstro == "Glózium":
+                dano_monstro = random.randint(2, 4)
+            else:
+                dano_monstro = random.randint(1, 2)
             vida_heroi -= dano_monstro
 
             print(nome_monstro, "causou", dano_monstro, "de dano")
@@ -193,10 +200,19 @@ def batalha_final(vida_heroi):
 
     if venceu:
         falar("Glózium foi derrotado.")
-        falar("A escuridão começa a desaparecer do mundo.")
-        falar("Hot Dog venceu sua jornada.")
+
+        if "Espada ZG" in inventario:
+            falar("A Espada ZG libera seu poder e cura a mãe de Hot Dog.")
+            falar("A paz retorna ao mundo.")
+            falar("Final A: vitória completa.")
+        else:
+            falar("Mesmo derrotando Glózium, Hot Dog não consegue salvar sua mãe.")
+            falar("O mundo sobrevive, mas a vitória tem um preço.")
+            falar("Final B: vitória triste.")
     else:
         falar("Glózium venceu a batalha final.")
+        falar("O mundo foi destruído.")
+        falar("Final C: derrota.")
 
     return vida_heroi
 
@@ -217,42 +233,54 @@ def menu():
 
 opcao = menu()
 
-if opcao == "1":
+def jogar():
+    vida_heroi = 15
 
-    introducao()
+    opcao = menu()
 
-    vida_heroi = fase_floresta(vida_heroi)
+    if opcao == "1":
 
-    if vida_heroi <= 0:
-        game_over()
+        introducao()
 
-    else:
-        vida_heroi = fase_cavernas(vida_heroi)
+        vida_heroi = fase_floresta(vida_heroi)
 
         if vida_heroi <= 0:
             game_over()
-        
+
         else:
-            vida_heroi = fase_vila(vida_heroi)
+            vida_heroi = fase_cavernas(vida_heroi)
 
             if vida_heroi <= 0:
                 game_over()
-
+        
             else:
-                vida_heroi = fase_torre(vida_heroi)
+                vida_heroi = fase_vila(vida_heroi)
 
                 if vida_heroi <= 0:
                     game_over()
+
                 else:
-                    forjar_espada()
-                    mostrar_inventario()
-                    vida_heroi = batalha_final(vida_heroi)
+                    vida_heroi = fase_torre(vida_heroi)
+
+                    if vida_heroi <= 0:
+                        game_over()
+                    else:
+                        forjar_espada()
+                        mostrar_inventario()
+                        vida_heroi = batalha_final(vida_heroi)
     
-elif opcao == "2":
-    mostrar_inventario()
+    elif opcao == "2":
+        mostrar_inventario()
 
-elif opcao == "3":
-    print("Saindo do jogo")
+    elif opcao == "3":
+        print("Saindo do jogo")
 
-else:
-    print("Opção inválida")
+    else:
+        print("Opção inválida")
+
+    jogar()
+
+repetir = input("Deseja jogar novamente? S/N: ")
+
+if repetir == "S" or repetir == "s":
+    jogar()        

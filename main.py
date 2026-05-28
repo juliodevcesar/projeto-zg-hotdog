@@ -30,38 +30,59 @@ def introducao():
 
 def batalha(vida_heroi, nome_monstro, vida_monstro):
     venceu = False
+    worm_desenterrado = False
 
     while vida_monstro > 0 and vida_heroi > 0:
         print("Sua vida:", vida_heroi)
         print("Vida de", nome_monstro + ":", vida_monstro)
 
-        escolha = input("1- Atacar  2- Fugir: ")
+        if nome_monstro == "Worm da Transmissão" and "Bomba Mágica" in inventario:
+            escolha = input("1- Atacar  2- Fugir  3- Usar Bomba Mágica: ")
+        else:
+            escolha = input("1- Atacar  2- Fugir: ")
 
         if escolha == "1":
+            if nome_monstro == "Worm da Transmissão" and worm_desenterrado == False:
+                print("O Worm está enterrado. Use a Bomba Mágica primeiro.")
+                continue
+            
             if nome_monstro == "Glózium" and "Espada ZG" in inventario:
                 dano = random.randint(8, 15)
             else:
                 dano = random.randint(1, 3)
-            
+
             vida_monstro -= dano
 
             print("Você causou", dano, "de dano")
-
-            if nome_monstro == "Glózium":
-                dano_monstro = random.randint(2, 4)
-            else:
-                dano_monstro = random.randint(1, 2)
-            vida_heroi -= dano_monstro
-
-            print(nome_monstro, "causou", dano_monstro, "de dano")
 
         elif escolha == "2":
             print("Você fugiu")
             vida_heroi = 0
             return vida_heroi, False
 
+        elif escolha == "3":
+            if nome_monstro == "Worm da Transmissão" and "Bomba Mágica" in inventario:
+                print("Hot Dog usou a Bomba Mágica.")
+                print("O Worm foi tirado do chão e agora pode receber dano.")
+                worm_desenterrado = True
+                inventario.remove("Bomba Mágica")
+            else:
+                print("Você não pode usar a Bomba Mágica agora")
+                continue
+
         else:
             print("Escolha inválida")
+            continue
+
+        if vida_monstro > 0:
+            if nome_monstro == "Glózium":
+                dano_monstro = random.randint(2, 4)
+            else:
+                dano_monstro = random.randint(1, 2)
+
+            vida_heroi -= dano_monstro
+
+            print(nome_monstro, "causou", dano_monstro, "de dano")
 
     if vida_monstro <= 0:
         print("Você venceu a batalha")

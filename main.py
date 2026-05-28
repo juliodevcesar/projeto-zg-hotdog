@@ -120,6 +120,17 @@ def fase_cavernas(vida_heroi):
     else:
         falar("Você ficou confuso e perdeu tempo dentro da caverna.")
 
+    if "Salsichinha" in inventario:
+
+        escolha_portal = input("Salsichinha encontrou uma passagem secreta. Deseja entrar? S/N: ")
+
+        if escolha_portal == "S" or escolha_portal == "s":
+
+            falar("Hot Dog entra no portal secreto.")
+            falar("O portal leva direto para a Vila da Transmissão.")
+
+            return vida_heroi
+
     falar("No fundo da caverna, surge Glózium Administratus.")
     falar("Glózium Administratus: você chegou longe, mas sua jornada termina aqui.")
 
@@ -234,9 +245,8 @@ def menu():
 opcao = menu()
 
 def jogar():
+    
     vida_heroi = 15
-
-    opcao = menu()
 
     if opcao == "1":
 
@@ -278,9 +288,10 @@ def jogar():
     else:
         print("Opção inválida")
 
-    jogar()
+jogar()
 
 repetir = input("Deseja jogar novamente? S/N: ")
 
 if repetir == "S" or repetir == "s":
-    jogar()        
+
+    jogar()

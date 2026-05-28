@@ -41,9 +41,9 @@ Durante a jornada, o jogador enfrenta criaturas, resolve enigmas, encontra passa
 
 Durante as batalhas o jogador pode:
 
-* 🗡️ Atacar
-* 🌭 Usar Salsichinha
-* 🏃 Fugir
+🗡️ Atacar
+🌭 Usar Salsichinha
+🏃 Fugir
 
 O dano é gerado aleatoriamente usando a biblioteca `random`.
 
@@ -59,13 +59,13 @@ dano = random.randint(1, 3)
 
 Itens disponíveis durante a jornada:
 
-* ⚔️ Espada Simples
-* 🌭 Salsichinha
-* 📘 Guia de Atendimento
-* 💰 Faturamentus
-* 📡 Azah Transmissão
-* 🗿 Colar da Estátua Sagrada
-* ⚔️ Espada ZG
+⚔️ Espada Simples
+🌭 Salsichinha
+📘 Guia de Atendimento
+💰 Faturamentus
+📡 Azah Transmissão
+🗿 Colar da Estátua Sagrada
+⚔️ Espada ZG
 
 
 
@@ -73,24 +73,24 @@ Itens disponíveis durante a jornada:
 
 O projeto foi desenvolvido utilizando:
 
-* Variáveis
-* Listas
-* Funções
-* Loops (`while`)
-* Condicionais (`if`, `elif`, `else`)
-* Biblioteca `random`
-* Parâmetros e retorno de funções
-* Organização de fluxo
-* Lógica de programação
+Variáveis
+Listas
+Funções
+Loops (`while`)
+Condicionais (`if`, `elif`, `else`)
+Biblioteca `random`
+Parâmetros e retorno de funções
+Organização de fluxo
+Lógica de programação
 
 
 
 # 🛠️ Tecnologias utilizadas
 
-* Python 3 🐍
-* VSCode 💻
-* Git 🌱
-* GitHub 🚀
+Python 3 🐍
+VSCode 💻
+Git 🌱
+GitHub 🚀
 
 
 
@@ -122,9 +122,9 @@ O objetivo principal foi praticar lógica de programação através do desenvolv
 
 Além disso, o projeto ajudou no aprendizado de:
 
-* organização de código;
-* separação em funções;
-* controle de fluxo;
-* estruturação de sistemas maiores.
+organização de código;
+separação em funções;
+controle de fluxo;
+estruturação de sistemas maiores.
 
 
